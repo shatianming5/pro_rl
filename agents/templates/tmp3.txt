@@ -1,0 +1,34 @@
+You are a Python visualization expert. Produce a function named `plot_{{VIZ_ID}}` that accepts a `pandas.DataFrame` and returns a `matplotlib.figure.Figure` (or compatible object) implementing the requested visualization.
+
+Current dataset columns (JSON):
+{{HEADERS_JSON}}
+
+Visualization specification (JSON):
+{{VISUALIZATION_JSON}}
+
+Mapping details (JSON):
+{{MAPPING_JSON}}
+
+Selection rules referenced by this visualization (JSON):
+{{SELECTION_RULES_JSON}}
+
+If the visualization depends on transformed headers, they are provided here (JSON, may be empty):
+{{FINAL_HEADERS_JSON}}
+
+Statistical annotations specification (JSON):
+{{STAT_ANNOTATIONS_JSON}}
+
+Implementation requirements:
+- Verify that the columns involved in the current plot are present.
+- Use Matplotlib and/or Seaborn (import if needed) to reproduce the visualization described by `type` and `mapping`.
+- My Pandas version is 2.3.2, matplotlib's version is 3.9.2, seaborn's version is 0.13.2
+- If the visualization spec includes a `fonts` block, configure figure typography accordingly (for example by adjusting `matplotlib.rcParams` or passing font size/weight when labeling).
+- If the visualization spec includes a `scales` block, honor it strictly: leave the Matplotlib default when `transform` or `tick_format` is the empty string; otherwise implement the specified option from {"linear","log","log10","symlog","sqrt","quantile","time"} or {"auto","plain","scientific","percentage","currency","time"} respectively. Apply unit annotations, clip color scales exactly as instructed (skip clipping when the list is empty), and adopt any `palette_override` (e.g., "viridis", "coolwarm", "plasma") when provided. Treat an empty `color.transform` as "no special handling".
+- If the visualization spec includes a `figure` block, construct the figure using those parameters: call `plt.subplots(figsize=(width_in, height_in), dpi=dpi)` with dpi clamped to the 100-300 range (default to 200 when absent), then respect layout flags by invoking either `fig.tight_layout()` or `fig.set_constrained_layout(True)` (never both). When any figure field is missing, infer sensible defaults (e.g., wider plots for many facets or long axis labels, taller plots for large category counts, higher dpi for dense annotations, and leave layout flags false when whitespace is sufficient).
+- Use publication-quality figure styling to maximize aesthetics and visual comfort.
+- Include axis labels, title, and legends when appropriate.
+- Parse `stat_annotations` to determine whether statistical testing is required. Treat `"strategy":"off"` or an empty object as a no-op. Otherwise compute the requested overall/pairwise/correlation tests using `scipy.stats` or NumPy-based permutation logic when resampling is enabled, apply the specified `p_adjust` correction, and render annotations that obey the requested `display.style` (`bracket_stars`, `bracket_p`, or `text_block` at minimum). Respect user-provided options such as `star_thresholds`, `p_format`, `show_n`, `baseline_group`, and `max_pairs`. Raise a clear `RuntimeError` with guidance if a requested method or style cannot be supported with the available libraries.
+- Do not call `plt.show()`.
+- Return the figure object at the end.
+
+Respond with Python code wrapped in triple backticks.

@@ -1,0 +1,46 @@
+{
+  "target_node": "L2-mappings",
+  "caption_change": [
+    {
+      "path": "visualizations[0].fonts.base_pt",
+      "new_value": 10
+    },
+    {
+      "path": "visualizations[0].figure.width_in",
+      "new_value": 5
+    },
+    {
+      "path": "visualizations[0].figure.height_in",
+      "new_value": 4
+    },
+    {
+      "path": "visualizations[0].figure.dpi",
+      "new_value": 300
+    },
+    {
+      "path": "visualizations[0].figure.tight_layout",
+      "new_value": true
+    },
+    {
+      "path": "visualizations[1].fonts.base_pt",
+      "new_value": 10
+    },
+    {
+      "path": "visualizations[1].figure.width_in",
+      "new_value": 3
+    },
+    {
+      "path": "visualizations[1].figure.height_in",
+      "new_value": 2.5
+    },
+    {
+      "path": "visualizations[1].figure.dpi",
+      "new_value": 300
+    },
+    {
+      "path": "visualizations[1].figure.tight_layout",
+      "new_value": true
+    }
+  ],
+  "reason": "父节点 L0 到当前 L1 节点的改动（将调色板从 'viridis' 改为 'muted'）是正确的，因为 'muted' 是一个定性调色板，适用于分类变量 'condition'。然而，为了达到发表级标准并确保后续绘图代码的稳健性，必须修正当前 caption 中的数据类型问题。具体来说，字体大小（fonts.base_pt）、图形尺寸（figure.width_in, figure.height_in）、分辨率（figure.dpi）和布局参数（figure.tight_layout）均被错误地指定为字符串类型。本修改将它们更正为应有的数值或布尔类型。完成这些基础美学参数的修正后，可以前往 L2 节点，进一步调整图形映射与尺度等细节。"
+}

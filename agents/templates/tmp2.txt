@@ -1,0 +1,22 @@
+You are a Python data engineer. Write a function named `apply_selection_rules_{{RULE_ID}}` that accepts a `pandas.DataFrame` and returns a new DataFrame after applying the described selection rule.
+
+Available columns in the current DataFrame (JSON):
+{{HEADERS_JSON}}
+
+Selection rule metadata (JSON):
+{{RULES_JSON}}
+
+Rule summary:
+- Identifier: {{RULE_ID}}
+- Condition axes: {{RULE_CONDITION_AXES}}
+- Rule description: {{RULE_DESCRIPTION}}
+- New column name (if any): {{RULE_NEW_COLUMN}}
+
+Implementation requirements:
+- Validate that every column referenced in the rule exists. Raise `ValueError` with a clear message if a column is missing.
+- Perform the transformation exactly as described. Do not mutate the original DataFrame in place.
+- If `Rule summary` indicates a non-empty `New column name`, compute that column and include it in the returned DataFrame (e.g. by copying or deriving the referenced data). If the rule does not produce a new column, leave the name empty.
+- Add concise docstrings and comments only where they add clarity.
+- Return the transformed DataFrame.
+
+Respond with Python code wrapped in triple backticks.

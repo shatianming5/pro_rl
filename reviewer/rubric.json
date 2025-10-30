@@ -1,0 +1,17 @@
+{
+  "weights": {
+    "vlm": 0.5,
+    "metrics": 0.3,
+    "clip": 0.2
+  },
+  "level_thresholds": {
+    "L1": 0.40,
+    "L2": 0.50,
+    "L3": 0.60,
+    "L4": 0.70
+  },
+  "gates": {
+    "contrast": 0.35,
+    "saturation": 0.10
+  }
+}

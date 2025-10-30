@@ -1,0 +1,21 @@
+{
+  "target_node": "L3-axes",
+  "caption_change": [],
+  "plot_diffs": [
+    {
+      "path": "testdata_2/inset_intracellular_barplot_plot.py",
+      "diff": [
+        "@@ -244,6 +244,9 @@\n     if leg:",
+        "        leg.get_frame().set_edgecolor(\"black\")",
+        "    ",
+        "+    # Rotate x-axis labels to prevent overlap for better readability.",
+        "+    plt.xticks(rotation=45, ha=\"right\")",
+        "+",
+        "    # Use tight layout as specified.",
+        "    fig.tight_layout()",
+        ""
+      ]
+    }
+  ],
+  "reason": "父节点 (L1-aesthetics) 的目标是解决插图 (inset_intracellular_barplot) 中 x 轴标签重叠的问题，当前 L2-layout 节点的图像清晰地展示了这一版面密度缺陷。为了达到可发表水准，必须提高标签的可读性。最直接且标准的解决方案是旋转 x 轴的刻度标签。因此，我通过在绘图脚本中添加 `plt.xticks(rotation=45, ha=\"right\")` 来将标签旋转 45 度并右对齐，这可以有效防止重叠，同时保持字体大小和图形尺寸不变。在解决了这个核心的布局问题后，下一个需要优化的视觉目标是 y 轴的尺度。目前，“Lactic acid”的数值远大于其他代谢物，导致其他条形的差异难以辨识。根据 PCT 流程，轴域和尺度的微调属于 L3 节点的职责。因此，我选择前往 L3-axes 节点，以便考虑对 y 轴应用对数变换（log scale）或其他范围调整，从而更好地展示所有数据的相对变化，进一步提升图表的信息密度和发表质量。"
+}

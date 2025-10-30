@@ -1,0 +1,30 @@
+
+
+
+struct pct{
+    node_num
+    node_diff{ {diff, reason},}
+}
+
+然后就是正常的加节点，查询节点
+
+
+queue<t> q
+root:L0
+q.push_back( (root) ，完整code, 完整caption_json )
+
+for (inti = 0 ; i <= 10 ; i++)
+    now_node, now_code , now_caption = q.front() ， q.pop()
+    现在是L几
+
+    prompt = build_prompt(L几，now_node, now_code , now_caption)
+
+    diff_llm_api = call_llm(prompt)
+
+    根据写定了的修改格式
+
+    now_code.apply(diff_llm_api.code)
+    now_caption.apply(diff_llm_api.caption)
+    now_node.apply(diff_llm_api.node)
+
+    q.push_back(now_node, now_code, now_captin)

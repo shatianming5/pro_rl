@@ -1,0 +1,206 @@
+{
+  "selection_rules": [
+    {
+      "id": "extracellular",
+      "condition_axes": ["condition", "metabolite"],
+      "rule": "Filter rows for extracellular measurements where 'metabolite' is defined and 'condition' is either 'untreated' or 'ADR'; use the values in 'ratio_metabolite_glucose_area_1e6_cells' to represent the extracellular metabolite-to-glucose ratio.",
+      "new_column_name": ""
+    },
+    {
+      "id": "intracellular",
+      "condition_axes": ["condition_2", "metabolite_2"],
+      "rule": "For intracellular measurements (after 13C6-glucose labeling), select one representative row per unique combination of 'metabolite_2' and 'condition_2'; use the 'x13c_area_1e6_cells' field as the measure.",
+      "new_column_name": ""
+    }
+  ],
+  "visualizations": [
+    {
+      "id": "main_extracellular_barplot",
+      "type": "bar",
+      "mapping": {
+        "x": "metabolite",
+        "y": "ratio_metabolite_glucose_area_1e6_cells",
+        "color": "condition",
+        "facet": ""
+      },
+      "fonts": {
+        "base_pt": "10",
+        "weight": "normal"
+      },
+      "scales": {
+        "x": {
+          "transform": "",
+          "tick_format": "auto",
+          "units": {
+            "source": "",
+            "target": ""
+          }
+        },
+        "y": {
+          "transform": "linear",
+          "tick_format": "auto",
+          "units": {
+            "source": "",
+            "target": ""
+          }
+        },
+        "color": {
+          "transform": "categorical",
+          "clip": [],
+          "palette_override": "viridis"
+        }
+      },
+      "figure": {
+        "width_in": "5",
+        "height_in": "4",
+        "dpi": "300",
+        "tight_layout": "true",
+        "constrained_layout": "false"
+      },
+      "uses_rules": [
+        "extracellular"
+      ],
+      "stat_annotations": {
+        "strategy": "auto",
+        "design": {
+          "y_is_numeric": true,
+          "x_is_categorical": true,
+          "paired_by": "",
+          "baseline_group": "untreated",
+          "block_by": ""
+        },
+        "tests": {
+          "overall": "anova",
+          "pairwise": {
+            "method": "ttest_welch",
+            "p_adjust": "holm",
+            "contrasts": "control_vs_all"
+          },
+          "correlation": {
+            "method": ""
+          }
+        },
+        "effects": [],
+        "display": {
+          "style": "bracket_stars",
+          "show_n": true,
+          "p_format": ".3g",
+          "star_thresholds": [0.05, 0.01, 0.001],
+          "max_pairs": 100
+        },
+        "resampling": {
+          "enabled": false,
+          "n_resamples": 0,
+          "seed": 0
+        },
+        "inputs": {
+          "value": "ratio_metabolite_glucose_area_1e6_cells",
+          "group": "condition",
+          "subgroup": "",
+          "pair": "",
+          "block": "",
+          "facet": "",
+          "baseline_label": "untreated",
+          "time": "",
+          "matrix_rows": "",
+          "matrix_cols": "",
+          "custom_pairs": []
+        }
+      }
+    },
+    {
+      "id": "inset_intracellular_barplot",
+      "type": "bar",
+      "mapping": {
+        "x": "metabolite_2",
+        "y": "x13c_area_1e6_cells",
+        "color": "condition_2",
+        "facet": ""
+      },
+      "fonts": {
+        "base_pt": "10",
+        "weight": "normal"
+      },
+      "scales": {
+        "x": {
+          "transform": "",
+          "tick_format": "auto",
+          "units": {
+            "source": "",
+            "target": ""
+          }
+        },
+        "y": {
+          "transform": "linear",
+          "tick_format": "auto",
+          "units": {
+            "source": "",
+            "target": ""
+          }
+        },
+        "color": {
+          "transform": "categorical",
+          "clip": [],
+          "palette_override": "plasma"
+        }
+      },
+      "figure": {
+        "width_in": "3",
+        "height_in": "2.5",
+        "dpi": "300",
+        "tight_layout": "true",
+        "constrained_layout": "false"
+      },
+      "uses_rules": [
+        "intracellular"
+      ],
+      "stat_annotations": {
+        "strategy": "auto",
+        "design": {
+          "y_is_numeric": true,
+          "x_is_categorical": true,
+          "paired_by": "",
+          "baseline_group": "untreated",
+          "block_by": ""
+        },
+        "tests": {
+          "overall": "anova",
+          "pairwise": {
+            "method": "ttest_welch",
+            "p_adjust": "holm",
+            "contrasts": "control_vs_all"
+          },
+          "correlation": {
+            "method": ""
+          }
+        },
+        "effects": [],
+        "display": {
+          "style": "bracket_stars",
+          "show_n": true,
+          "p_format": ".3g",
+          "star_thresholds": [0.05, 0.01, 0.001],
+          "max_pairs": 100
+        },
+        "resampling": {
+          "enabled": false,
+          "n_resamples": 0,
+          "seed": 0
+        },
+        "inputs": {
+          "value": "x13c_area_1e6_cells",
+          "group": "condition_2",
+          "subgroup": "",
+          "pair": "",
+          "block": "",
+          "facet": "",
+          "baseline_label": "untreated",
+          "time": "",
+          "matrix_rows": "",
+          "matrix_cols": "",
+          "custom_pairs": []
+        }
+      }
+    }
+  ]
+}

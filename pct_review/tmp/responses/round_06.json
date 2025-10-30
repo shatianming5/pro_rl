@@ -1,0 +1,50 @@
+{
+  "target_node": null,
+  "caption_change": [],
+  "plot_diffs": [
+    {
+      "path": "testdata_1/main_extracellular_barplot_plot.py",
+      "diff": [
+        "@@ -73,14 +73,12 @@",
+        "         hue=\"condition\",",
+        "         order=order,",
+        "         hue_order=hue_order,",
+        "-        palette=\"viridis\",",
+        "+        palette=\"muted\",",
+        "         ci=\"sd\",",
+        "         ax=ax",
+        "     )",
+        "",
+        "     # Set axis labels and title",
+        "     ax.set_xlabel(\"Metabolite\")",
+        "     ax.set_ylabel(\"Extracellular Ratio (metabolite / glucose area per 1e6 cells)\")",
+        "-        palette=\"muted\",",
+        "",
+        "     # Perform overall ANOVA test across conditions (ignoring metabolite grouping).",
+        "     # Extract values for each condition.",
+        "@@ -178,16 +176,15 @@",
+        "         else:",
+        "             return \"ns\"",
+        "",
+        "+    # Adjust y-axis to start at 0 for better visualization of ratios.",
+        "+    ax.set_ylim(bottom=0)",
+        "+",
+        "     # For drawing the brackets, we need to know the x positions of bars.",
+        "     # Seaborn draws bars grouped by x category with dodge.",
+        "     # Assuming hue_order = [\"untreated\", \"ADR\"], the patches are ordered by group.",
+        "     patches = ax.patches",
+        "-    # Compute a global maximum bar height to help determine bracket positions.",
+        "-    global_max = max([patch.get_height() for patch in patches]) if patches else 0",
+        "-    # Use an offset proportional to the overall maximum.",
+        "-    offset = global_max * 0.05 if global_max > 0 else 0.1",
+        "+    # Use an offset proportional to the y-axis range for consistent spacing.",
+        "+    y_min, y_max = ax.get_ylim()",
+        "+    offset = (y_max - y_min) * 0.05",
+        "",
+        "     # Map each metabolite (in order) to the appropriate bar patches.",
+        "     # In a grouped plot with two hues, patches are drawn such that for the i-th metabolite,"
+      ]
+    }
+  ],
+  "reason": "当前节点处在 L3 层，专注于轴域和统计标注的微调。审查当前图像和代码后，发现两个主要问题：\n1.  **调色板错误**：父节点 L2 的决策是正确的，应使用 'muted' 调色板。然而，当前绘图脚本中存在一个合并错误，导致仍在使用不合适的 'viridis' 调色板，且代码中有一行多余的 `palette=\"muted\"`。本次 diff 的第一部分修正了此问题，确保视觉编码与数据类型匹配。\n2.  **轴域与统计标注**：当前 Y 轴的自动缩放范围使得“Citric acid”组的数据和统计标注因数值过小而几乎无法辨识。为了达到发表级图表的清晰度，本次 diff 的第二部分进行了两项改进：(a) 将 Y 轴的下限设置为 0，这对于不能为负值的比率数据是恰当的；(b) 修改了统计标注支架的偏移量计算逻辑，使其基于整个 Y 轴范围而非最大条形高度，确保了所有标注在视觉上都有统一且足够的空间，无论其对应的条形图有多高。\n\n由于这些修改解决了 L3 层的核心问题（轴域和统计标注），因此选择停留在当前层级（`target_node: null`）以应用这些改进。完成后，图表将更适合进入 L4 层进行标签等细节的微调。"
+}

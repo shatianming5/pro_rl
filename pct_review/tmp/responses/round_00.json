@@ -1,0 +1,14 @@
+{
+  "target_node": "L1-aesthetics",
+  "caption_change": [
+    {
+      "path": "visualizations[0].scales.color.palette_override",
+      "new_value": "muted"
+    },
+    {
+      "path": "visualizations[1].scales.color.palette_override",
+      "new_value": "muted"
+    }
+  ],
+  "reason": "当前为 L0 根节点，视觉意图是发表级图表。原调色板 'viridis' 和 'plasma' 均为连续型调色板，不适用于表示 'condition' 这类分类变量。为了在发表级图表中清晰地区分 'untreated' 和 'ADR' 这两个组，应采用更合适的定性调色板。因此，选择前往 L1-aesthetics 节点，将主图与插图的调色板均修改为 'muted'，以确保视觉元素的区分度与整图风格的一致性。"
+}

@@ -1,0 +1,1 @@
+b, Seven BRAF V600E -malignant melanoma cell lines expressing the indicated candidate/control genes were assayed in technical duplicate for viability following treatment with indicated MAPK-i. Cellular viability is presented as a z-score relative to control genes. Genes with a z-score ≥4 in ≥2 conditions (drug or cell line) are shown. 

@@ -1,0 +1,97 @@
+{
+  "selection_rules": [],
+  "visualizations": [
+    {
+      "id": "viz_group_bar",
+      "type": "bar",
+      "mapping": {
+        "x": "group",
+        "y": "value",
+        "color": "",
+        "facet": ""
+      },
+      "fonts": {
+        "base_pt": "11",
+        "weight": "regular"
+      },
+      "scales": {
+        "x": {
+          "transform": "linear",
+          "tick_format": "plain",
+          "units": ""
+        },
+        "y": {
+          "transform": "linear",
+          "tick_format": "plain",
+          "units": ""
+        },
+        "color": {
+          "transform": "",
+          "clip": [],
+          "palette_override": ""
+        }
+      },
+      "figure": {
+        "width_in": "6",
+        "height_in": "4",
+        "dpi": "200",
+        "tight_layout": "true",
+        "constrained_layout": "false"
+      },
+      "uses_rules": [],
+      "stat_annotations": {
+        "strategy": "auto",
+        "design": {
+          "y_is_numeric": true,
+          "x_is_categorical": true,
+          "paired_by": "subject",
+          "baseline_group": "A",
+          "block_by": ""
+        },
+        "tests": {
+          "overall": "friedman",
+          "pairwise": {
+            "method": "wilcoxon",
+            "p_adjust": "holm",
+            "contrasts": "control_vs_all"
+          },
+          "correlation": {
+            "method": ""
+          }
+        },
+        "effects": [
+          "cohen_d"
+        ],
+        "display": {
+          "style": "bracket_stars",
+          "show_n": true,
+          "p_format": ".3g",
+          "star_thresholds": [
+            0.05,
+            0.01,
+            0.001
+          ],
+          "max_pairs": ""
+        },
+        "resampling": {
+          "enabled": false,
+          "n_resamples": "",
+          "seed": ""
+        },
+        "inputs": {
+          "value": "value",
+          "group": "group",
+          "subgroup": "",
+          "pair": "subject",
+          "block": "",
+          "facet": "",
+          "baseline_label": "A",
+          "time": "",
+          "matrix_rows": "",
+          "matrix_cols": "",
+          "custom_pairs": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+You are an expert LLM assisting with data visualization planning. Carefully study the supplied table structure and caption, then propose selection rules and visualization specifications that could recreate the described figure.
+
+Dataset column names (JSON):
+{{HEADERS_JSON}}
+
+Column names (comma separated):
+{{HEADERS_CSV}}
+
+Column overview (auto-inferred from sample rows):
+{{COLUMN_SUMMARY}}
+
+Original figure caption:
+{{CAPTION}}
+
+Respond with well-formed JSON using the following structure:
+{
+  "selection_rules": [
+    {
+      "id": "rule_identifier",
+      "condition_axes": ["list", "of", "column", "names", "..."],
+      "rule": "Plain-language description of how to filter/transform rows.",
+      "new_column_name": "Name of the column produced by this rule (if any)."
+    }
+  ],
+  "visualizations": [
+    {
+      "id": "viz_identifier",
+      "type": "one of: bar|line|scatter|heatmap|box|violin|area|swarm|other",
+      "mapping": {
+        "x": "column name or expression",
+        "y": "column name or expression",
+        "color": "optional column for color encoding",
+        "facet": "optional column for subplots"
+      },
+      "fonts": {
+        "base_pt": "",
+        "weight": ""
+      },
+      "scales": {
+        "x": {
+          "transform": "",
+          "tick_format": "",
+          "units": { "source": "", "target": "" }
+        },
+        "y": {
+          "transform": "",
+          "tick_format": "",
+          "units": { "source": "", "target": "" }
+        },
+        "color": {
+          "transform": "",
+          "clip": [],
+          "palette_override": ""
+        }
+      },
+      "figure": {
+        "width_in": "",
+        "height_in": "",
+        "dpi": "",
+        "tight_layout": "",
+        "constrained_layout": ""
+      },
+      "uses_rules": ["rule identifiers that this visualization depends on"],
+
+      "stat_annotations": {
+        "strategy": "",
+        "design": {
+          "y_is_numeric": "",
+          "x_is_categorical": "",
+          "paired_by": "",
+          "baseline_group": "",
+          "block_by": ""
+        },
+        "tests": {
+          "overall": "",
+          "pairwise": {
+            "method": "",
+            "p_adjust": "",
+            "contrasts": ""
+          },
+          "correlation": { "method": "" }
+        },
+        "effects": [],
+        "display": {
+          "style": "",
+          "show_n": "",
+          "p_format": "",
+          "star_thresholds": [],
+          "max_pairs": ""
+        },
+        "resampling": { "enabled": "", "n_resamples": "", "seed": "" },
+        "inputs": {
+          "value": "",
+          "group": "",
+          "subgroup": "",
+          "pair": "",
+          "block": "",
+          "facet": "",
+          "baseline_label": "",
+          "time": "",
+          "matrix_rows": "",
+          "matrix_cols": "",
+          "custom_pairs": []
+        }
+      }
+    }
+  ]
+}
+
+Rules:
+- The output must be valid JSON. Keep it compact but readable (indentation is fine). Do not include comments inside the JSON.
+- Use only columns present in {{HEADERS_JSON}} / {{HEADERS_CSV}} or columns created by your own "selection_rules". Never invent column names or category levels. If a value is unknown or not required, use "" or [] as appropriate.
+- You may include multiple "selection_rules" and multiple "visualizations" if the caption implies multi-panel figures or derived fields. Each visualization’s "uses_rules" must reference the rule IDs it depends on.
+- Every visualization object must include "fonts", "scales", "figure", and "stat_annotations". Provide valid values (no placeholders) when you generate the final JSON; the structure above intentionally omits numeric examples.
+
+Scales (allowed values and types):
+- transform (x/y): {"", "linear","log","log10","symlog","sqrt","quantile","time"}  (string)
+- tick_format (x/y): {"", "auto","plain","scientific","percentage","currency","time"}  (string)
+- units.source / units.target: concise unit strings (e.g., "ms","°C") or "" if dimensionless  (string)
+- color.transform: {"", "sequential","diverging","categorical","cyclical"}  (string)
+- color.clip: [] for none, or a numeric interval [min,max] matching the encoded data  (array<number>)
+- color.palette_override: palette identifier (e.g., "viridis","coolwarm","plasma") or ""  (string)
+
+Stat annotations (structure, enums, and types):
+- strategy (string): {"auto","manual","off"}.
+- design (object):
+  * y_is_numeric (boolean or "").
+  * x_is_categorical (boolean or "").
+  * paired_by (string or "") — subject/ID column for paired/repeated designs.
+  * baseline_group (string or "") — control group label if applicable.
+  * block_by (string or "") — blocking/stratification key if applicable.
+- tests (object):
+  * overall (string): {"","anova","kruskal","friedman","regression","chi2"}.
+  * pairwise.method (string): {"","ttest_welch","wilcoxon","mannwhitney","permutation_t","permutation_signed"}.
+  * pairwise.p_adjust (string): {"holm","bonferroni","bh","by","sidak"}.
+  * pairwise.contrasts (string): {"all_vs_all","control_vs_all","custom"}.
+    - If "custom", provide "inputs.custom_pairs" as an array of ["GroupA","GroupB"] pairs.
+  * correlation.method (string): {"auto","pearson","spearman","kendall"}.
+- effects (array<string>): choose from {"cohen_d","hedges_g","cliffs_delta","eta2","partial_eta2","r"}; use [] if not needed.
+- display (object):
+  * style (string): {"bracket_stars","bracket_p","cld","heatmap_stars","text_block","none"}.
+  * show_n (boolean or "") — whether to place "n=" labels above groups.
+  * p_format (string) — formatting token for p-values (e.g., ".3g") or "".
+  * star_thresholds (array<number>) — ascending numeric thresholds (no examples are embedded in this prompt).
+  * max_pairs (number or "") — when the number of pairwise comparisons exceeds this, prefer "cld".
+- resampling (object):
+  * enabled (boolean or "") — enable permutation/bootstrap inference.
+  * n_resamples (number or "") — positive integer count for resampling iterations.
+  * seed (number or "") — integer seed for reproducibility.
+- inputs (object) — explicit column binding when known; otherwise leave "":
+  * value (string) — numeric measure used for tests/encoding (defaults to mapping.y if numeric).
+  * group (string) — categorical grouping for between-group comparisons (defaults to mapping.x if categorical, else mapping.color).
+  * subgroup (string) — optional secondary grouping.
+  * pair (string) — pairing key (defaults to design.paired_by).
+  * block (string) — blocking/batch key (optional).
+  * facet (string) — facet column if tests should run per facet (defaults to mapping.facet).
+  * baseline_label (string) — control group when contrasts="control_vs_all" (defaults to design.baseline_group).
+  * time (string) — continuous predictor for regression/trend (defaults to mapping.x if numeric).
+  * matrix_rows / matrix_cols (string) — row/column category fields for p-value heatmaps (defaults to mapping.y / mapping.x).
+  * custom_pairs (array<array<string>>) — only when contrasts="custom".
+
+Auto binding & auto test selection (applies when "strategy":"auto" and specific methods are not provided):
+- If y is numeric and x is categorical (bar/box/violin/swarm):
+  * 2 groups: paired → "wilcoxon" or "permutation_signed"; unpaired → "ttest_welch" or "permutation_t" (Mann-Whitney acceptable).
+  * ≥3 groups: unpaired → overall "anova"; paired/repeated → overall "friedman"; then pairwise with "p_adjust":"holm".
+  * If pairwise comparisons exceed "display.max_pairs", set "display.style":"cld".
+  * If "baseline_label" or "baseline_group" is set, prefer "contrasts":"control_vs_all".
+- If both x and y are numeric (scatter/line):
+  * Use correlation/regression with "correlation.method":"auto"; set "display.style":"text_block" and include r, R², p (and slope/Δslope for lines when relevant).
+  * Only propose explicit per-timepoint pairwise tests when clearly implied by the caption.
+- If the chart type is "heatmap" for pairwise p-values:
+  * Provide "inputs.matrix_rows" and "inputs.matrix_cols", set "display.style":"heatmap_stars", and compute appropriate pairwise tests for "value".
+- Prefer permutation/bootstrap when distributional assumptions are unclear.
+
+Faceting:
+- When "facet" is provided (either in mapping or stat_annotations.inputs), run selection rules and statistical tests independently within each facet and annotate per-facet charts.
+
+Do not fabricate statistics. If the caption is ambiguous, keep the same structure but leave unknown fields as "" or [], or set "strategy":"off".
